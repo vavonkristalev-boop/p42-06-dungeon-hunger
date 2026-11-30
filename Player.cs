@@ -4,7 +4,7 @@ public class Player
 {
     public const int MaxHealth = 20;            // здоровье в начале игры и его максимум
     public const int BaseAttack = 3;            // атака без оружия
-    public const int MaxHunger = 50;            // сытость в начале игры и её максимум
+
 
     public int X { get; private set; }
     public int Y { get; private set; }
@@ -16,14 +16,13 @@ public class Player
     public bool GodMode { get; private set; }   // режим бога (для отладки): урон не проходит
     public Inventory Bag { get; }               // сумка с предметами
     public int Kills { get; private set; }      // сколько монстров убил игрок
-    public int Hunger { get; private set; }     // сытость; 0 — игрок голодает
+
 
     public Player(int x, int y)
     {
         X = x;
         Y = y;
         Health = MaxHealth;
-        Hunger = MaxHunger;
         Bag = new Inventory();
     }
 
@@ -94,21 +93,9 @@ public class Player
     }
 
     // Прошёл ход: сытость уменьшается на 1. Если сытости уже нет, игрок голодает и теряет 1 HP.
-    public void GetHungry()
-    {
-        if (Hunger > 0)
-            Hunger--;
-        else
-            TakeDamage(1);
-    }
+
 
     // Игрок поел: сытость растёт, но не выше MaxHunger.
-    public void Feed(int amount)
-    {
-        Hunger += amount;
-        if (Hunger > MaxHunger)
-            Hunger = MaxHunger;
-    }
 
     // Игрок убил ещё одного монстра.
     public void AddKill()

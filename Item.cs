@@ -7,7 +7,6 @@ public class Item
     public const string Weapon = "оружие";
     public const string Key = "ключ";
     public const string Armor = "броня";
-    public const string Food = "еда";
 
     public string Name { get; }
     public string Kind { get; }     // один из видов выше

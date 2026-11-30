@@ -49,7 +49,6 @@ public class Game
             case "use": message = Actions.UseItem(this, number); break;
             case "buy": message = Actions.Buy(this, number); break;
             case "sell": message = Actions.Sell(this, number); break;
-            case "eat": message = Actions.Eat(this); break;
 
             case "i": return Renderer.BagText(Player);
             case "shop": return Renderer.ShopText(Shop);
@@ -67,7 +66,7 @@ public class Game
         }
 
         Turn++;
-        Player.GetHungry();                     // каждый ход игрок немного голодает
+                            // каждый ход игрок немного голодает
 
         if (!IsWon)
         {

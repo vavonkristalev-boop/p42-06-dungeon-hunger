@@ -103,8 +103,7 @@ public static class Actions
             return "Вы надели: " + item.Name + ". Броня: " + player.Armor + ".";
         }
 
-        if (item.Kind == Item.Food)
-            return item.Name + ": еду едят командой eat.";
+       
 
         return item.Name + ": этот предмет нельзя использовать.";
     }
@@ -118,23 +117,6 @@ public static class Actions
         return "Вы отдохнули. Здоровье: " + game.Player.Health + ".";
     }
 
-    // Еда: игрок съедает первую еду из сумки, сытость растёт.
-    public static string Eat(Game game)
-    {
-        Player player = game.Player;
-        for (int i = 0; i < player.Bag.Count; i++)
-        {
-            Item item = player.Bag.Get(i);
-            if (item.Kind == Item.Food)
-            {
-                player.Bag.RemoveAt(i);
-                player.Feed(item.Power);
-                return "Вы съели: " + item.Name + ". Сытость: " + player.Hunger + ".";
-            }
-        }
-
-        return "В сумке нет еды.";
-    }
 
     // Покупка товара номер number. Покупать можно, только стоя на клетке торговца.
     public static string Buy(Game game, int number)
